@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Query-Free Adversarial Face Generation via Reference-Conditioned Composition (ICLR 2027).">
+  <title>Query-Free Adversarial Face Generation via Reference-Conditioned Composition</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <style>
+    body { font-family: 'Noto Sans', sans-serif; color: #2b2b2b; }
+    .publication-title, .publication-authors { font-family: 'Google Sans', sans-serif; }
+    .publication-venue { color: #555; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.02em; }
+    .publication-authors a { color: #2b6cb0; }
+    .link-block a { margin: 0 4px; }
+    .button.is-disabled { opacity: 0.45; pointer-events: none; }
+    .hero-body { padding: 3rem 1.5rem 2rem; }
+    section.section { padding: 2rem 1.5rem; }
+    .content p, .text-block p { font-size: 1.08rem; line-height: 1.8; }
+    .page-image { width: 100%; border-radius: 4px; }
+    .figure-caption { font-size: 0.95rem; color: #666; text-align: center; margin-top: 0.6rem; font-style: italic; }
+
+    .notice-card {
+      background: #f6f8fb; border-left: 4px solid #4b44ce; border-radius: 8px;
+      padding: 1.4rem 1.6rem; text-align: left;
+    }
+    .notice-card h4 { color: #4b44ce; margin-bottom: 0.6rem; }
+
+    .component-card {
+      background: #fafafa; border-left: 4px solid #1a73e8; border-radius: 8px;
+      padding: 1.3rem 1.5rem; margin-bottom: 1rem; text-align: left;
+    }
+    .component-card h4 { color: #1a73e8; margin-bottom: 0.4rem; }
+
+    .result-table { width: 100%; border-collapse: collapse; font-size: 1rem; margin: 1.2rem 0 0.4rem; }
+    .result-table th {
+      background: #f5f5f5; padding: 10px 12px; text-align: center;
+      border-bottom: 2px solid #ddd; font-weight: 600;
+    }
+    .result-table th:first-child, .result-table td:first-child { text-align: left; }
+    .result-table td { padding: 8px 12px; text-align: center; border-bottom: 1px solid #eee; }
+    .result-table td.cls { font-weight: 600; }
+    .result-table tr.ours td { background: #e8f4fd; color: #1a73e8; font-weight: 700; }
+    .result-table tr.ours td.cls { background: transparent; color: #2b2b2b; }
+
+    pre code { font-size: 0.9rem; }
+    footer.footer { padding: 2rem 1.5rem; }
+  </style>
+</head>
+
+<body>
+
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <p class="publication-venue mb-2">Accepted to ICLR 2027</p>
+            <h1 class="title is-2 publication-title">
+              Query-Free Adversarial Face Generation<br>via Reference-Conditioned Composition
+            </h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Chanwoo Hwang,</span>
+              <span class="author-block"><a href="https://sites.google.com/view/seunghunpaik/home" target="_blank" rel="noopener noreferrer">Seunghun Paik</a>,</span>
+              <span class="author-block">Changjin Kim,</span>
+              <span class="author-block"><a href="https://sites.google.com/site/jhsbhs/home" target="_blank" rel="noopener noreferrer">Jae Hong Seo</a><sup>*</sup></span>
+            </div>
+            <div class="is-size-6 publication-authors" style="margin-top: 0.6rem;">
+              <span class="author-block">Department of Mathematics &amp; Research Institute for Natural Sciences, Hanyang University</span>
+            </div>
+            <div class="is-size-6 publication-authors" style="margin-top: 0.3rem;">
+              <a href="https://cryptology-algorithm-lab.github.io/" target="_blank" rel="noopener noreferrer">
+                <span class="icon is-small"><i class="fas fa-home"></i></span>
+                <span>Cryptology &amp; Algorithm Lab</span>
+              </a>
+            </div>
+            <div class="is-size-6 publication-authors" style="margin-top: 0.3rem; color: #666;">
+              <span class="author-block"><sup>*</sup>Corresponding author</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://openreview.net/forum?id=R6MMnCCP8T" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a class="external-link button is-normal is-rounded is-dark is-disabled" aria-disabled="true">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv (soon)</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/Cryptology-Algorithm-Lab/query-free-advface-generation" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser -->
+  <section class="section" style="padding-top: 0.5rem;">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+          <img src="./static/images/teaser.png" class="page-image"
+            alt="Five reference photographs above, and below each the face generated for the attribute named above the column">
+          <p class="figure-caption">
+            Top: reference photographs from public benchmarks.<br>
+            Bottom: the face generated for each, verified as that person and classified as the attribute above the column.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Face recognition is widely deployed for identity verification in security-sensitive applications.
+              Verification accepts faces whose representations lie sufficiently close to a reference, defining an acceptance region in a space learned to discriminate identities.
+              Attribute information remains encoded alongside identity even though this objective neither specifies it nor explicitly constrains its variation within the accepted region.
+              Motivated by this coexistence, we study query-free adversarial face generation using a public gallery and accessible recognition models as surrogates for an unseen target model.
+              The goal is to find a representation that yields a face with a chosen race or gender different from the reference, while the target model accepts it as the reference identity.
+              A global approximation of the chosen attribute class produces a candidate representation by projecting the reference representation onto it, but fitting the approximation without the reference obscures the class representations nearest to that reference.
+              We instead form a new representation through reference-conditioned composition, ranking the chosen-class gallery by similarity to the reference and composing the nearest representations.
+              Across independently trained models, gallery representations ranked near the reference tend to remain near it, as do their compositions; aggregating surrogate rankings further improves transfer.
+              We confirm the attack against both open-source recognition models and commercial face verification services, at default and strict operating points.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Purpose -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <div class="notice-card">
+            <h4 class="title is-5">Why we study this</h4>
+            <div class="text-block">
+              <p>
+                This work began as an effort to locate a weakness in face recognition and report it, not to build a tool for misuse.
+                Our evaluation used only public benchmark images and research datasets, attacked no deployed system, and involved no person outside those datasets.
+                The findings were shared with the commercial providers we evaluated before public release.
+                We release the code so that the weakness can be reproduced, measured on other models, and addressed by those who build and deploy face recognition.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Threat model -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Threat Model</h2>
+          <div class="content has-text-justified">
+            <p>
+              The attacker is given one reference photograph of a victim and picks a race or gender class.
+              The goal is a face that the target system verifies as the victim and that an attribute classifier assigns to the chosen class.
+              The attacker holds open-source surrogate models and an inverse model, but never accesses or queries the target.
+            </p>
+          </div>
+          <img src="./static/images/overview.png" class="page-image" style="max-width: 560px;" alt="Threat model">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Method</h2>
+          <img src="./static/images/construction.png" class="page-image" alt="Reference-conditioned selection versus global projection">
+          <p class="figure-caption">
+            A global projection fits the attribute class without the reference; we select the chosen-class points nearest the reference.
+          </p>
+        </div>
+      </div>
+
+      <div class="columns is-centered" style="margin-top: 1.5rem;">
+        <div class="column is-four-fifths">
+          <div class="component-card">
+            <h4 class="title is-5">Reference-conditioned selection</h4>
+            <div class="text-block">
+              <p>
+                The gallery of the chosen class is ranked by similarity to the reference, and the <strong>1,024 nearest</strong> representations are kept.
+                Our earlier attack, <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/359242d225d2fba218a85e147803f8b7-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">NAFG (NeurIPS 2025)</a>, projects the reference onto a global approximation of the class, which obscures which class representations lie nearest the reference.
+              </p>
+            </div>
+          </div>
+          <div class="component-card">
+            <h4 class="title is-5">Composition and decoding</h4>
+            <div class="text-block">
+              <p>
+                The selected representations are averaged uniformly into a new representation, which an off-the-shelf inverse model decodes into a face.
+                The target model is never queried at any step.
+              </p>
+            </div>
+          </div>
+          <div class="component-card">
+            <h4 class="title is-5">Rank consensus across surrogates</h4>
+            <div class="text-block">
+              <p>
+                Representations ranked near the reference by one model tend to remain near it under independently trained models.
+                <strong>Ours-C</strong> therefore averages the rankings of three surrogates, which further improves transfer to the unseen target.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Results</h2>
+          <div class="content has-text-justified">
+            <p>
+              Attack success rate (%) against two open-source target models that the construction never touches.
+              An attempt succeeds only if the target accepts the face as the reference identity and FairFace assigns it the chosen class.
+            </p>
+          </div>
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>Chosen class</th><th>Method</th>
+                <th>TransFace-L<br>FMR 10<sup>&minus;4</sup></th><th>TransFace-L<br>FMR 10<sup>&minus;5</sup></th>
+                <th>ViT-KPRPE<br>FMR 10<sup>&minus;4</sup></th><th>ViT-KPRPE<br>FMR 10<sup>&minus;5</sup></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="cls" rowspan="2">Male</td><td>NAFG</td><td>78.3</td><td>51.0</td><td>77.1</td><td>42.3</td></tr>
+              <tr class="ours"><td>Ours-C</td><td>95.0</td><td>91.0</td><td>96.2</td><td>94.6</td></tr>
+              <tr><td class="cls" rowspan="2">Female</td><td>NAFG</td><td>62.8</td><td>32.0</td><td>71.1</td><td>35.6</td></tr>
+              <tr class="ours"><td>Ours-C</td><td>95.6</td><td>87.0</td><td>98.4</td><td>93.6</td></tr>
+              <tr><td class="cls" rowspan="2">White</td><td>NAFG</td><td>73.4</td><td>47.7</td><td>73.1</td><td>45.5</td></tr>
+              <tr class="ours"><td>Ours-C</td><td>89.2</td><td>85.4</td><td>90.2</td><td>88.4</td></tr>
+              <tr><td class="cls" rowspan="2">Black</td><td>NAFG</td><td>53.6</td><td>24.7</td><td>53.1</td><td>21.3</td></tr>
+              <tr class="ours"><td>Ours-C</td><td>85.6</td><td>65.7</td><td>91.2</td><td>73.0</td></tr>
+              <tr><td class="cls" rowspan="2">Asian</td><td>NAFG</td><td>50.3</td><td>21.2</td><td>58.4</td><td>24.6</td></tr>
+              <tr class="ours"><td>Ours-C</td><td>86.4</td><td>66.8</td><td>92.7</td><td>74.2</td></tr>
+            </tbody>
+          </table>
+          <p class="figure-caption"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/359242d225d2fba218a85e147803f8b7-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">NAFG</a>: global-projection baseline (NeurIPS 2025). The full table is Table 1 of the paper.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@inproceedings{hwang2027queryfree,
+  title     = {Query-Free Adversarial Face Generation via Reference-Conditioned Composition},
+  author    = {Hwang, Chanwoo and Paik, Seunghun and Kim, Changjin and Seo, Jae Hong},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content has-text-centered" style="font-size: 0.9rem;">
+            <p>
+              This website is licensed under a
+              <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+              Template based on <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

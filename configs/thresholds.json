@@ -1,0 +1,25 @@
+{
+  "protocol": "One image per identity from CASIA-WebFace, every cross-identity pair scored, the threshold read off that distribution and averaged over 1000 repetitions. Reproduced by src/calibrate_thresholds.py.",
+  "thresholds": {
+    "arcface":     {"1e-3": {"mean": 0.1989, "sd": 0.0002},
+                    "1e-4": {"mean": 0.2539, "sd": 0.0004},
+                    "1e-5": {"mean": 0.3108, "sd": 0.0011},
+                    "1e-6": {"mean": 0.5483, "sd": 0.0166}},
+    "AdaFace":     {"1e-3": {"mean": 0.1973, "sd": 0.0002},
+                    "1e-4": {"mean": 0.2528, "sd": 0.0004},
+                    "1e-5": {"mean": 0.3103, "sd": 0.0012},
+                    "1e-6": {"mean": 0.5401, "sd": 0.0167}},
+    "TopoFR_R100": {"1e-3": {"mean": 0.2281, "sd": 0.0002},
+                    "1e-4": {"mean": 0.2909, "sd": 0.0004},
+                    "1e-5": {"mean": 0.3534, "sd": 0.0012},
+                    "1e-6": {"mean": 0.5557, "sd": 0.0191}},
+    "TransFace-L": {"1e-3": {"mean": 0.2443, "sd": 0.0002},
+                    "1e-4": {"mean": 0.3043, "sd": 0.0004},
+                    "1e-5": {"mean": 0.3635, "sd": 0.0011},
+                    "1e-6": {"mean": 0.5463, "sd": 0.0184}},
+    "ViT-KPRPE":   {"1e-3": {"mean": 0.1933, "sd": 0.0002},
+                    "1e-4": {"mean": 0.2466, "sd": 0.0003},
+                    "1e-5": {"mean": 0.3025, "sd": 0.0012},
+                    "1e-6": {"mean": 0.5357, "sd": 0.0165}}
+  }
+}

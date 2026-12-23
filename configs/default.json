@@ -1,0 +1,33 @@
+{
+  "gallery_features": "data/gallery/{model}.npy",
+  "attribute_scores": "data/gallery/attributes_{attribute}.npy",
+  "reference_features": "data/references",
+  "neighborhood_size": 1024,
+  "projection_dimension": 100,
+  "purity_gate": 0.9999,
+  "surrogates": [
+    "arcface",
+    "AdaFace",
+    "TopoFR_R100"
+  ],
+  "held_out": [
+    "TransFace-L",
+    "ViT-KPRPE"
+  ],
+  "operating_points": [
+    0.001,
+    0.0001,
+    1e-05,
+    1e-06
+  ],
+  "decoder": {
+    "sampler": "lcm",
+    "steps": 4,
+    "guidance": 1.0,
+    "seed": 0
+  },
+  "weights": "weights",
+  "vendored_sources": "third_party",
+  "calibration_set": "data/casia",
+  "verification_sets": "data/benchmarks"
+}

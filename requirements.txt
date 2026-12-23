@@ -1,0 +1,19 @@
+# Versions this was run with. Nothing here is pinned tightly; the constraints that
+# matter are torch built for the installed CUDA, and numpy 2.
+torch==2.13.0
+torchvision==0.28.0
+numpy==2.5.1
+scipy==1.18.0
+opencv-python-headless==5.0.0.93
+pillow==12.3.0
+
+# ArcFace ships as an ONNX graph and is converted to torch to run on the GPU.
+onnx==1.22.0
+onnx2torch==1.5.15
+
+# CVLFace repositories carry their own model definitions and read a yaml config.
+omegaconf==2.3.1
+pyyaml==6.0.3
+timm==1.0.28
+einops==0.8.2
+
