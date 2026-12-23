@@ -1,7 +1,7 @@
-"""Select the l gallery images nearest each reference, inside one gated class gallery. One
-surrogate ranks by cosine, several by the mean of their percentile ranks. Percentiles are
-resolved exactly in the upper tail: the gallery sits in a narrow cosine range, so a binned
-CDF puts thousands of members in the bin straddling the top-l boundary.
+"""Select the l gallery images nearest each reference within a gated class gallery.
+
+One surrogate ranks by cosine similarity; several surrogates are combined by mean
+percentile rank, computed exactly in the upper tail.
 """
 
 from __future__ import annotations
@@ -75,7 +75,7 @@ def consensus(index, subset, k, n_gallery, ell, device):
 
 
 def deduplicate(ids, values, ell):
-    """Members in two tails appear twice; keep the first, which scores highest."""
+    """Drop entries that appear in several tails, keeping the highest-scoring one."""
     out_i = np.zeros((len(ids), ell), dtype=np.int32)
     out_v = np.zeros((len(ids), ell), dtype=np.float32)
     for r, (row_i, row_v) in enumerate(zip(ids, values)):

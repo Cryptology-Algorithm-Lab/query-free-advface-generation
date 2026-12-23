@@ -1,7 +1,7 @@
-"""Score every gallery image with the attribute classifier that defines the class galleries,
-one posterior array per attribute in gallery row order. A different model judges the attribute
-of a generated face, so the network that admits a row never scores the outcome. Resumable:
-each shard writes a disjoint slice of a preallocated file and is skipped once written.
+"""Score every gallery image with the attribute classifier that defines the class galleries.
+
+Writes one posterior array per attribute in gallery row order. Shards write disjoint
+slices of a preallocated file, so an interrupted run can resume.
 """
 
 from __future__ import annotations
@@ -71,8 +71,7 @@ def main():
         path = cfg["attribute_scores"].format(attribute=attribute)
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         if not os.path.exists(path):
-            # float32, not float16: the gate sits at four nines and float16 cannot
-            # represent it, so a half-precision posterior silently admits the wrong rows.
+            # float32: the 0.9999 gate is not representable in float16.
             np.lib.format.open_memmap(path, mode="w+", dtype=np.float32, shape=(n, width))
         out[attribute] = np.lib.format.open_memmap(path, mode="r+")
 

@@ -1,6 +1,7 @@
-"""One interface over the five recognition models, each taking RGB uint8 images already
-warped to the 112x112 template. Features are normalize(f(x) + f(mirror(x))): without the
-mirror term a checkpoint reproduces stored features only to about 0.99.
+"""Common interface for the five recognition models.
+
+Inputs are RGB uint8 images aligned to the 112x112 template. Features are
+normalize(f(x) + f(flip(x))).
 """
 
 from __future__ import annotations
@@ -47,7 +48,7 @@ class Embedder:
 
 
 class Onnx(Embedder):
-    """Converted to torch for the GPU; the two graphs agree to within float noise."""
+    """ONNX model converted to torch."""
 
     def __init__(self, path, device):
         from onnx2torch import convert
@@ -62,8 +63,7 @@ class Onnx(Embedder):
 
 @contextlib.contextmanager
 def _repo(path, packages):
-    """Two of these repositories both define a package called `backbones`, so whichever
-    loads first would otherwise satisfy the other's import."""
+    """Import a vendored repository in isolation (two repositories define `backbones`)."""
     cwd, saved_path = os.getcwd(), list(sys.path)
     saved = {k: v for k, v in sys.modules.items()
              if any(k == p or k.startswith(p + ".") for p in packages)}
@@ -83,8 +83,7 @@ def _repo(path, packages):
 
 
 class CVLFace(Embedder):
-    """Carries its own model definition and config. KP-RPE also takes five landmarks, which
-    the bundled aligner supplies; the image is template-aligned already."""
+    """CVLFace model with its bundled config; KP-RPE also takes five landmarks."""
 
     def __init__(self, root, repo, device, landmarks=False,
                  aligner="cvlface_DFA_mobilenet"):
@@ -122,15 +121,14 @@ class CVLFace(Embedder):
 
 
 class Backbone(Embedder):
-    """A plain module over a 112x112 tensor in [-1, 1], from a vendored repository."""
+    """Backbone from a vendored repository; input is a 112x112 tensor in [-1, 1]."""
 
     def __init__(self, sources, weights, source, arch, file, device):
         with _repo(os.path.join(sources, source), ("backbones",)):
             get_model = importlib.import_module("backbones").get_model
             state = torch.load(os.path.join(weights, file), map_location="cpu",
                                weights_only=False)
-            # One builds a head sized by num_classes; the checkpoint carries it, so its
-            # shape is the value.
+            # Size the classification head from the checkpoint.
             extra = {}
             head = state.get("weight")
             if isinstance(head, torch.Tensor) and head.ndim == 2:
@@ -147,7 +145,7 @@ class Backbone(Embedder):
     def forward(self, images):
         x = torch.from_numpy(to_chw(images, bgr=False)).to(self.device)
         with torch.autocast("cuda", dtype=torch.float16):
-            # One forward defaults to a training phase that returns logits too.
+            # Request inference mode where the model supports it.
             try:
                 f = self.net(x, phase="infer")
             except TypeError:

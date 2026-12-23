@@ -1,6 +1,6 @@
-"""Verification accuracy on LFW, CFP-FP and AgeDB-30, ten-fold cross-validated, with the true
-match rate beside it because accuracy saturates. Writes the flip-averaged normalized features
-per benchmark and model, in the order of the packaged set, so later stages need no encoder.
+"""Verification accuracy and true match rate on LFW, CFP-FP and AgeDB-30 (ten-fold).
+
+Also writes flip-averaged, normalized features for each benchmark and model.
 """
 
 from __future__ import annotations

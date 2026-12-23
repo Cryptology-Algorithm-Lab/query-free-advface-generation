@@ -1,8 +1,7 @@
 # Third-party terms
 
-The code here is released under the MIT License (`LICENSE`). Nothing it depends on is
-redistributed here, but the terms below govern what you obtain by following `DATA.md`,
-and they are not all the same.
+The code here is released under the MIT License (`LICENSE`). No dependency is redistributed here.
+The terms below apply to the assets obtained by following `DATA.md`.
 
 | asset | terms |
 |---|---|

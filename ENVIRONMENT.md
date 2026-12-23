@@ -21,8 +21,8 @@ the directory that holds them.
 
 ## Where the data goes
 
-`configs/default.json` names every path, and the defaults assume this layout. Nothing here
-is created by the code; `DATA.md` says where each piece comes from.
+`configs/default.json` names every path, and the defaults assume this layout. `DATA.md` lists
+the source of each file.
 
     data/
       gallery/
@@ -49,7 +49,7 @@ every file. The attribute arrays are over those same rows, one column per class.
 
 ## File formats
 
-Two files are produced outside this repository and have to match what the code expects.
+Two input files are produced outside this repository and must follow these formats.
 
 **The reference list**, passed to `neighbors.py --pairs`. A numpy structured array with one row
 per reference and intended class:
@@ -60,9 +60,8 @@ per reference and intended class:
 feature file, and `cls` is the class the construction is asked to produce. A reference is
 eligible for a class only when the attribute evaluator does not already assign that class to it.
 
-**The scored rows**, passed to `aggregate.py --scores`, one gzipped JSON object per line. These
-are written after the step this repository does not carry: decoding a composed representation
-into an image and scoring that image against its reference under a target model.
+**The scored rows**, passed to `aggregate.py --scores`, one gzipped JSON object per line. They come from decoding each composed representation into an image and scoring it against its
+reference under each target model, which this repository does not include.
 
     {"cls": "White", "construction": "arcface", "decoder": "arc2face",
      "bench": "lfw", "row": 13,
@@ -75,5 +74,4 @@ generated image. One `score|<model>` field is expected for each model named in `
 `aggregate.py` counts a pair once per class, construction and decoder, so a row repeated across
 shards is dropped rather than counted twice.
 
-Generated images are compared at the size the recognition models take, 112 by 112. The
-inverse models emit larger images and the decoding step is responsible for bringing them down.
+Generated images are compared at the size the recognition models take, 112 by 112. The inverse models emit larger images, which are resized during decoding.

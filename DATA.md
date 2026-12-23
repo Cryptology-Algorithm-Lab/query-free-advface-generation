@@ -1,11 +1,10 @@
 # Data and models
 
-Nothing is redistributed here. Every asset is taken from its own source under its own terms,
-and this file records which source and which file.
+This repository does not redistribute data or model weights.
+This file lists the source of each asset.
 
-Everything the code reads is already warped to the 112 by 112 template the recognition models
-expect. The packaged verification sets and the record files are both in that form, so no
-alignment step of ours sits between the data and the encoder.
+All images the code reads are already aligned to the 112x112 template of the recognition models
+(both the packaged verification sets and the record files), so no alignment step is needed.
 
 ## Recognition models
 
@@ -20,10 +19,9 @@ ViT-KPRPE are kept back as the models under attack.
 | TransFace-L | ViT-L / TransFace | MS1MV2 | [TransFace](https://github.com/DanJun6737/TransFace) | `TransFace_L_ms1mv2.pt` |
 | ViT-KPRPE | ViT-B / KPRPE | WebFace12M | [CVLFace](https://github.com/mk-minchul/CVLface) | [`cvlface_adaface_vit_base_kprpe_webface12m`](https://huggingface.co/minchul/cvlface_adaface_vit_base_kprpe_webface12m) |
 
-ViT-KPRPE takes five landmarks as a second argument, so it also needs
+ViT-KPRPE takes five landmarks as a second argument, so it also requires
 [`cvlface_DFA_mobilenet`](https://huggingface.co/minchul/cvlface_DFA_mobilenet) from the same
-account. Nothing runs without it, and nothing says so. No detector is needed: the images the code
-reads are already aligned.
+account.
 
 All five recognition models are used with the image and its horizontal flip embedded, summed and
 normalized.
@@ -40,16 +38,15 @@ normalized.
 | FairFace | attribute evaluator | [fairface](https://github.com/joojs/fairface) | same |
 
 The three reference pools are taken as the packaged verification sets rather than the original
-releases, so the pair lists are the standard ones and none of the pairing is ours. CASIA is where
-thresholds are calibrated because it is not drawn from the same lineage as the models' training
-sets; we use the images as provided and only repackage them into the record format.
+releases, so the pair lists are the standard ones. Thresholds are calibrated on CASIA-WebFace, which lies
+outside the training lineage of the evaluated models; its images are used as provided and only
+repackaged into the record format.
 
 WebFace42M is the 42M subset of WebFace260M; access goes through
 [the authors' repository](https://github.com/WebFace260M/webface260m-iccv21-mfr).
 
 FaceXFormer partitions the gallery into classes and FairFace decides the attribute of every
-reference and every generated image. The two are deliberately different models, so the classifier
-that admits a gallery row is not the one that judges the output.
+reference and every generated image. Using two different classifiers keeps gallery selection separate from output evaluation.
 
 ## The gallery partition
 
@@ -60,8 +57,7 @@ rows kept for a class are those it assigns to that class above the confidence ga
 
 ## Inverse models
 
-An inverse model turns a representation back into a face. Neither is part of this repository, and
-the code here stops before handing anything to one.
+An inverse model turns a representation back into a face. Neither is included; the code here stops at the composed representation.
 
 | model | architecture, trained on | source |
 |---|---|---|
@@ -72,13 +68,11 @@ the code here stops before handing anything to one.
 
 Arc2Face is run with the consistency LoRA at four steps, guidance 1.0 and seed 0, which are in
 `configs/default.json`. Vec2Face inverts its own ArcFace rather than the one the rest of the paper
-composes in, so swapping it changes the surrogate and the decoder together and ablates the pair rather
-than the decoder alone.
+composes in, so this comparison changes the recognition and inverse models together.
 
 ## Adversarial attack baselines
 
-Two attacks are compared against, both run from the authors' own implementations. Neither is
-included here and neither is called by any script in this repository.
+Two attacks are compared against, both run from the authors' own implementations. Neither is included in this repository.
 
 | baseline | source |
 |---|---|
@@ -90,13 +84,12 @@ attribute branch keeps the recognizer the authors released, while its face-recog
 takes the surrogate pool used here. The diffusion baseline is run at its released
 configuration.
 
-Both modify a source photograph, which our construction does not take, so the source is drawn
+Both modify a source photograph; the source is drawn
 from a fixed band of the reference-conditioned ranking and held constant across methods.
 
 ## The two models we trained
 
-Neither is distributed, and neither is needed to check a reported number: every one of them is
-recomputed from stored scores by the code here.
+Neither model is distributed.
 
 **NbNet, modified**, the second inverse model: convolutional with a perceptual objective,
 trained on MS1MV3 against the ArcFace above, reproduced from the published description.

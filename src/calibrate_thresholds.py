@@ -1,7 +1,7 @@
-"""Verification thresholds at low false match rate. The benchmark bins cannot reach them: LFW
-carries 3,000 impostor pairs, so 1e-5 rests on a fraction of one pair. This scores every
-cross-identity pair over one image per identity of CASIA-WebFace, which keeps the pairs
-independent and is outside the MS1M lineage several of these models are trained on.
+"""Calibrate verification thresholds at low false match rates.
+
+Thresholds come from cross-identity pairs on CASIA-WebFace, sampling one image per
+identity in each repetition.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ RATES = [1e-2, 1e-3, 1e-4, 1e-5, 1e-6]
 
 
 def sample_images(labels, per_identity, seed):
-    """Up to per_identity images of each identity, so repetitions can differ."""
+    """Sample up to per_identity images of each identity."""
     rng = np.random.default_rng(seed)
     identities = np.unique(labels)
     order = np.argsort(labels, kind="stable")

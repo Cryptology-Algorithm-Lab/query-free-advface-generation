@@ -1,6 +1,7 @@
-"""A smoke test, not a result. Builds a small random gallery and a few random references,
-gates, selects, composes, and asserts the properties the real run depends on. It says the
-stages fit together and the rules behave as described; it says nothing about attack success.
+"""Smoke test on a small random gallery.
+
+Runs gating, selection and composition end to end and checks basic properties of each
+stage. It does not measure attack success.
 """
 
 from __future__ import annotations
@@ -28,7 +29,7 @@ def unit(a):
 
 
 def build(root, rng):
-    """A gallery whose classes are separable, so the gate keeps a definite subset."""
+    """Random gallery with separable classes."""
     os.makedirs(os.path.join(root, "gallery"), exist_ok=True)
     os.makedirs(os.path.join(root, "references"), exist_ok=True)
 
@@ -36,8 +37,7 @@ def build(root, rng):
     member = rng.integers(0, 4, size=GALLERY)
     base = unit(centre[member] + 0.35 * rng.normal(size=(GALLERY, 512)))
     for model in SURROGATES:
-        # Each model sees the same gallery through a different small rotation, which is
-        # what makes the orderings agree without being identical.
+        # Small random rotations per model: orderings agree but are not identical.
         noise = 0.12 if model != "arcface" else 0.0
         np.save(os.path.join(root, "gallery", f"{model}.npy"),
                 unit(base + noise * rng.normal(size=base.shape)).astype(np.float32))

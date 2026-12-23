@@ -1,6 +1,6 @@
-"""Re-embed the stored images under a further target model and add one score column. Nothing
-is re-rendered, which would move the numbers even at the same seed, and the de-duplication of
-aggregate.py runs here so the new column covers the same population.
+"""Re-embed the stored images under an additional target model and add its score column.
+
+Applies the same de-duplication as aggregate.py.
 """
 
 from __future__ import annotations

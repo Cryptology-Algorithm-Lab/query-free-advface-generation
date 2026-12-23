@@ -1,5 +1,7 @@
-"""Average the selected gallery representations and normalize. Reads a selection written by
-neighbors.py and stops at the unit representation an inverse model takes as input.
+"""Average the selected gallery representations and normalize.
+
+Input is a selection written by neighbors.py; output is the unit representation passed
+to the inverse model.
 """
 
 from __future__ import annotations

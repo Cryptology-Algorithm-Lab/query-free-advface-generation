@@ -1,7 +1,8 @@
-"""Collapse scored rows into the attack success rate, the conjunction of the intended
-attribute and acceptance as the reference identity at a calibrated threshold. Both factors are
-written beside the rate, because a construction can trade one against the other. Row counts
-are asserted rather than trusted.
+"""Compute the attack success rate (ASR).
+
+A case succeeds when the generated face is assigned the chosen attribute and the target
+model accepts it as the reference at a calibrated threshold. The attribute rate and the
+identity acceptance rate are reported alongside.
 """
 
 from __future__ import annotations

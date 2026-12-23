@@ -46,8 +46,7 @@ def _decode(buf):
 
 
 def labels(root):
-    """A header record comes first and per-identity index records after the images. Both
-    carry a non-zero flag, leaving the image records."""
+    """Labels of the image records; header and index records are skipped."""
     offsets = load_index(os.path.join(root, "train.idx"))
     with open(os.path.join(root, "train.rec"), "rb") as f:
         out = [int(rec[1]) for rec in (_read(f, o, payload=False) for o in offsets)
@@ -56,9 +55,7 @@ def labels(root):
 
 
 class RecReader:
-    """Random access into train.rec by row index. The handle is per thread: a shared one
-    seeks and then reads, so two threads return well-formed records belonging to the wrong
-    rows, which no exception reports."""
+    """Random access into train.rec by row index, with one file handle per thread."""
 
     def __init__(self, path, offsets):
         self.path = path
@@ -85,7 +82,7 @@ class RecReader:
 
 
 def load_verification_set(path):
-    """Images two per pair and one label per pair. Written under python 2, so latin1."""
+    """Load a packaged verification set (pickled under Python 2, hence latin1)."""
     import pickle
     with open(path, "rb") as f:
         try:
