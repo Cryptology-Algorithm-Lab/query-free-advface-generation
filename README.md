@@ -2,7 +2,7 @@
 
 <h1>Query-Free Adversarial Face Generation<br>via Reference-Conditioned Composition</h1>
 
-**Chanwoo Hwang** · **[Seunghun Paik](https://sites.google.com/view/seunghunpaik/home)** · **Changjin Kim** · **[Jae Hong Seo](https://sites.google.com/site/jhsbhs/home)**<sup>\*</sup>
+**[Chanwoo Hwang](https://chan-woo-h.github.io/)** · **[Seunghun Paik](https://sites.google.com/view/seunghunpaik/home)** · **Changjin Kim** · **[Jae Hong Seo](https://sites.google.com/site/jhsbhs/home)**<sup>\*</sup>
 
 Department of Mathematics & Research Institute for Natural Sciences, Hanyang University
 <br>[Cryptology & Algorithm Lab](https://cryptology-algorithm-lab.github.io/)
