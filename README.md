@@ -11,7 +11,7 @@ Department of Mathematics & Research Institute for Natural Sciences, Hanyang Uni
 [![ICLR 2027](https://img.shields.io/badge/ICLR_2027-Accepted-4b44ce?style=flat-square)](https://openreview.net/forum?id=R6MMnCCP8T)
 [![Project Page](https://img.shields.io/badge/Project-Page-1a73e8?style=flat-square)](https://cryptology-algorithm-lab.github.io/query-free-advface-generation/)
 [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8c1b13?style=flat-square)](https://openreview.net/forum?id=R6MMnCCP8T)
-[![arXiv](https://img.shields.io/badge/arXiv-coming_soon-b31b1b?style=flat-square)](#)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.38662-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.38662)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](LICENSE)
 
 <img src="figures/teaser.png" width="100%" alt="Five reference photographs above, and below each the face generated for the attribute named above the column">
@@ -24,6 +24,7 @@ Department of Mathematics & Research Institute for Natural Sciences, Hanyang Uni
 
 ## News
 
+- **Dec 2026** &nbsp; The paper is on [arXiv](https://arxiv.org/abs/2612.38662).
 - **Dec 2026** &nbsp; The paper is accepted to ICLR 2027.
 
 ## TL;DR
